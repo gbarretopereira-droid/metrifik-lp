@@ -23,22 +23,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap">
 <style>
 :root{
-  --bg:#080F10;
-  --bg-2:#0E1719;
-  --bg-3:#132023;
-  --line:#1E2C2F;
-  --line-2:#2A3B3F;
-  --g:#00E5AB;
-  --g-hi:#5BFFD2;
-  --g-lo:#00A87D;
-  --g-ink:#03140F;
-  --g-soft:rgba(0,229,171,.10);
-  --tx:#F5F7FA;
-  --tx-2:#C9CED6;
-  --mu:#9BA0AA;
-  --err:#FF8A8A;
-  --r:16px;
-  --r-sm:10px;
+  --bg:#080F10;--bg-2:#0E1719;--bg-3:#132023;--line:#1E2C2F;--line-2:#2A3B3F;
+  --g:#00E5AB;--g-hi:#5BFFD2;--g-lo:#00A87D;--g-ink:#03140F;--g-soft:rgba(0,229,171,.10);
+  --tx:#F5F7FA;--tx-2:#C9CED6;--mu:#9BA0AA;--err:#FF8A8A;--r:16px;--r-sm:10px;
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --shadow:0 24px 60px -24px rgba(0,229,171,.25);
@@ -64,8 +51,6 @@ section{padding:68px 0;border-top:1px solid var(--line)}
 .eyebrow::before{content:"";width:7px;height:7px;background:var(--g);transform:rotate(45deg)}
 .lead{font-size:1.08rem;color:var(--tx-2);max-width:620px}
 .sec-head{max-width:720px;margin-bottom:34px}
-
-/* Botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border:0;border-radius:999px;background:var(--g);color:var(--g-ink);font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center;box-shadow:var(--shadow);transition:background-color .15s ease}
 .btn:hover{background:var(--g-hi)}
 .btn:disabled{opacity:.7;cursor:progress}
@@ -73,24 +58,16 @@ section{padding:68px 0;border-top:1px solid var(--line)}
 .btn:hover .arr{transform:translateX(3px)}
 .btn-sm{min-height:42px;padding:9px 16px;font-size:.9rem;box-shadow:none}
 .micro{font-size:.88rem;color:var(--mu);margin:14px 0 0}
-
-/* Logo vetorial */
 .logo{display:inline-flex;align-items:center;gap:11px;flex:none;color:var(--tx);text-decoration:none}
 .logo svg{width:32px;height:32px;flex:none}
 .brand-txt{display:flex;flex-direction:column;line-height:1}
 .brand-txt b{font:700 1.42rem/1 var(--serif);letter-spacing:-.01em;color:var(--tx)}
 .brand-txt small{font:600 .54rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-top:4px}
-
-/* Header */
 .hdr{position:sticky;top:0;z-index:20;background:rgba(8,15,16,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hdr .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
-
-/* Hero */
 .hero{border:0;padding:48px 0 64px;background:radial-gradient(800px 420px at 88% 8%,rgba(0,229,171,.13),transparent 62%),radial-gradient(600px 300px at 0% 100%,rgba(0,229,171,.05),transparent 60%)}
 .hero-grid{display:grid;gap:44px;align-items:center}
 .hero .btn{width:100%}
-
-/* Chat demo */
 .chat{background:var(--bg-2);border:1px solid var(--line-2);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;max-width:440px;margin:0 auto;width:100%}
 .chat-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-3);border-bottom:1px solid var(--line)}
 .chat-h .av{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--g);background:var(--bg);display:grid;place-items:center;flex:none}
@@ -103,4 +80,558 @@ section{padding:68px 0;border-top:1px solid var(--line)}
 .msg.ai{align-self:flex-start;background:var(--bg-3);border:1px solid var(--line);border-bottom-left-radius:4px}
 .msg .t{display:block;text-align:right;font-size:.68rem;color:var(--mu);margin-top:4px}
 .msg ul{margin:6px 0 0;padding-left:18px}
-.msg ul li{
+.msg ul li{margin:2px 0}
+.audio{display:flex;align-items:center;gap:10px}
+.audio .play{width:28px;height:28px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none}
+.audio .play::after{content:"";border-left:9px solid var(--g-ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.wave{display:flex;align-items:center;gap:2px;height:22px;flex:1}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--g-hi);opacity:.75}
+.transc{display:block;font-size:.78rem;color:var(--tx-2);margin-top:6px;font-style:italic}
+.ok-tick{color:var(--g);font-weight:600}
+.chat-f{padding:10px 16px 14px;font-size:.72rem;color:var(--mu);text-align:center;border-top:1px solid var(--line)}
+.strip{padding:30px 0;background:var(--bg-2)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
+.kpis div{text-align:center}
+.kpis strong{display:block;font:700 clamp(1.6rem,5vw,2.2rem)/1.1 var(--serif);color:var(--g)}
+.kpis span{display:block;font-size:.85rem;color:var(--tx-2);margin-top:4px}
+.segs{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;list-style:none;font-size:.82rem;color:var(--mu)}
+.segs li:first-child{width:100%;text-align:center;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;margin-bottom:4px}
+.segs li:not(:first-child){border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;color:var(--tx-2)}
+.grid{display:grid;gap:16px}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card p:last-child{margin-bottom:0}
+.pain .q{font:700 1.3rem/1.3 var(--serif);color:var(--tx);margin:0 0 12px}
+.chip{display:inline-block;font:600 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--g);background:var(--g-soft);border-radius:999px;padding:6px 10px;margin-bottom:16px}
+.step{position:relative}
+.step .n{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.step .n b{font:700 2.4rem/1 var(--serif);color:var(--g)}
+.step .n span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);border:1px solid var(--line-2);border-radius:999px;padding:5px 10px}
+.note{margin:22px 0 0;font-size:.95rem;color:var(--tx-2);display:flex;gap:10px;align-items:flex-start}
+.note::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--g);transform:rotate(45deg)}
+.ben .ic{width:44px;height:44px;border-radius:12px;background:var(--g-soft);display:grid;place-items:center;margin-bottom:16px}
+.ben .ic svg{width:22px;height:22px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.faq details{border:1px solid var(--line);background:var(--bg-2);border-radius:var(--r-sm);margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:600;color:var(--tx)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.4rem;line-height:1;color:var(--g)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 20px 18px;margin:0}
+.final{background:radial-gradient(760px 420px at 10% 100%,rgba(0,229,171,.12),transparent 62%)}
+.final-grid{display:grid;gap:36px;align-items:start}
+.checks{list-style:none;padding:0;margin:0 0 24px}
+.checks li{padding:8px 0 8px 30px;position:relative;color:var(--tx-2)}
+.checks li::before{content:"✓";position:absolute;left:2px;top:8px;color:var(--g);font-weight:700}
+.guarantee{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line-2);border-radius:var(--r);padding:18px;background:var(--bg-2)}
+.guarantee svg{flex:none;width:30px;height:30px;stroke:var(--g);fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.guarantee p{margin:0;font-size:.93rem}
+.guarantee b{color:var(--tx)}
+.form{background:var(--bg-2);border:1px solid var(--line-2);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.form h3{margin-bottom:4px}
+.form .sub{font-size:.88rem;color:var(--mu);margin-bottom:20px}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:.88rem;font-weight:600;color:var(--tx);margin-bottom:6px}
+.f input,.f select{width:100%;min-height:50px;padding:12px 14px;background:var(--bg);color:var(--tx);border:1px solid var(--line-2);border-radius:var(--r-sm);font:400 1rem/1.3 var(--sans);-webkit-appearance:none;appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--g) 50%),linear-gradient(135deg,var(--g) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.f input::placeholder{color:#6B717C}
+.f input:focus,.f select:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(0,229,171,.25)}
+.f [aria-invalid="true"]{border-color:var(--err)}
+.f [aria-invalid="true"]:focus{box-shadow:0 0 0 3px rgba(255,138,138,.25)}
+.err{display:none;color:var(--err);font-size:.82rem;margin-top:6px}
+.err.on{display:block}
+.row2{display:grid;gap:0 14px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:var(--tx-2);margin:4px 0 6px;cursor:pointer}
+.consent input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--g)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{width:100%;margin-top:14px}
+.form-err{display:none;margin-top:14px;padding:12px 14px;border:1px solid var(--err);border-radius:var(--r-sm);background:rgba(255,138,138,.08);color:#FFD1D1;font-size:.88rem}
+.form-err.on{display:block}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(3,20,15,.3);border-top-color:var(--g-ink);animation:sp .8s linear infinite;display:none}
+.loading .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.success{display:none;text-align:center;padding:12px 4px}
+.success.on{display:block}
+.success .badge{width:60px;height:60px;margin:0 auto 16px;border-radius:50%;background:var(--g-soft);display:grid;place-items:center}
+.success .badge svg{width:28px;height:28px;stroke:var(--g);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ftr{border-top:1px solid var(--line);padding:36px 0 28px;font-size:.86rem;color:var(--mu)}
+.ftr .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
+.ftr address{font-style:normal;display:grid;gap:4px}
+.ftr a{color:var(--tx-2)}
+.ftr a:hover{color:var(--g)}
+.priv{margin-top:24px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-2)}
+.priv summary{cursor:pointer;padding:14px 18px;color:var(--tx);font-weight:600}
+.priv div{padding:0 18px 16px;font-size:.84rem}
+.priv h4{color:var(--tx);font-size:.88rem;margin:14px 0 4px}
+.priv p{color:var(--mu);margin:0 0 6px}
+.copy{margin-top:20px;font-size:.78rem}
+@media (min-width:560px){.hero .btn{width:auto}.row2{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){section{padding:88px 0}.kpis{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.form{padding:32px}}
+@media (min-width:960px){.hero{padding:68px 0 88px}.hero-grid{grid-template-columns:1.12fr .88fr;gap:56px}.final-grid{grid-template-columns:1fr 1fr;gap:56px}}
+@media (max-width:420px){.brand-txt b{font-size:1.25rem}.brand-txt small{font-size:.48rem}.hdr .btn-sm{padding:9px 13px;font-size:.84rem}.btn .arr{display:none}.btn{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#agendar">Pular para o agendamento</a>
+<header class="hdr">
+  <div class="w">
+    <a class="logo" href="#topo" aria-label="Metrifik, Engenharia de Operações — início">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <polygon points="20,2 38,20 20,20" fill="#5BFFD2"/>
+        <polygon points="20,2 20,20 2,20" fill="#00E5AB"/>
+        <polygon points="2,20 20,20 20,38" fill="#00A87D"/>
+        <polygon points="20,20 38,20 20,38" fill="#046C52"/>
+      </svg>
+      <span class="brand-txt"><b>Metrifik</b><small>Engenharia de Operações</small></span>
+    </a>
+    <a class="btn btn-sm" href="#agendar" data-cta="header">Quero meu diagnóstico</a>
+  </div>
+</header>
+<main id="topo">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="w hero-grid">
+    <div>
+      <span class="eyebrow">RevOps com IA para inside sales</span>
+      <h1 id="h-hero">Saiba quanto vai faturar no mês <em>sem cobrar CRM do time.</em></h1>
+      <script>
+      (function(){
+        var V={
+          a:'Saiba quanto vai faturar no mês <em>sem cobrar CRM do time.</em>',
+          b:'Seu time vende no WhatsApp. <em>O CRM se atualiza sozinho.</em>',
+          c:'Mande um áudio e <em>saiba os números do seu comercial.</em>',
+          d:'Pare de perder venda com <em>lead esperando no WhatsApp.</em>'
+        };
+        var CANAL={google:'b',email:'c'};
+        try{
+          var q=new URLSearchParams(location.search),h=(q.get('h')||'').toLowerCase(),s=(q.get('utm_source')||'').toLowerCase();
+          var k=V[h]?h:(CANAL[s]||'a');
+          if(k!=='a'){document.getElementById('h-hero').innerHTML=V[k]}
+          window.__lpVariant=k;
+        }catch(e){window.__lpVariant='a'}
+      })();
+      </script>
+      <p class="lead">Para empresas B2B e operações de inside sales que vendem por WhatsApp: o vendedor só conversa, a IA atualiza o CRM que você já usa e você consulta os números por áudio. Operação rodando em 30 dias.</p>
+      <a class="btn" href="#agendar" data-cta="hero">Quero meu diagnóstico de receita <span class="arr" aria-hidden="true">→</span></a>
+      <p class="micro">Gratuito · 30 min online · sem compromisso. Você sai com o mapa de onde está perdendo venda.</p>
+    </div>
+    <figure class="chat" aria-label="Exemplo de conversa entre o gestor e o Sócio de IA no WhatsApp">
+      <div class="chat-h">
+        <span class="av" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <polygon points="20,2 38,20 20,20" fill="#5BFFD2"/>
+            <polygon points="20,2 20,20 2,20" fill="#00E5AB"/>
+            <polygon points="2,20 20,20 20,38" fill="#00A87D"/>
+            <polygon points="20,20 38,20 20,38" fill="#046C52"/>
+          </svg>
+        </span>
+        <span><b>Sócio de IA · Metrifik</b><small>online</small></span>
+      </div>
+      <div class="chat-b">
+        <div class="msg me">
+          <div class="audio" aria-hidden="true"><span class="play"></span><span class="wave"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:9px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:16px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:18px"></i></span><small>0:06</small></div>
+          <span class="transc">“Quantos leads entraram ontem e quem converteu mais?”</span>
+          <span class="t">08:12</span>
+        </div>
+        <div class="msg ai">
+          Ontem entraram <b>47 leads</b>, 32 qualificados.
+          <ul><li>Melhor conversão: <b>Carla, 28%</b> (6 reuniões)</li><li>Atenção: 9 leads do Google sem resposta há 2h</li></ul>
+          <span class="t">08:12</span>
+        </div>
+        <div class="msg me">Redistribui esses 9 e manda a proposta do Grupo Solaris.<span class="t">08:13</span></div>
+        <div class="msg ai"><span class="ok-tick">✓</span> Leads redistribuídos. Proposta enviada às 08:13 e registrada no CRM.<span class="t">08:13</span></div>
+      </div>
+      <figcaption class="chat-f">Exemplo ilustrativo do Sócio de IA no WhatsApp do gestor</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="strip" aria-label="Pilares da operação Metrifik">
+  <div class="w">
+    <div class="kpis">
+      <div><strong>0</strong><span>campos de CRM para o vendedor preencher</span></div>
+      <div><strong>&lt; 5 min</strong><span>para responder um lead, 24 horas por dia</span></div>
+      <div><strong>1 áudio</strong><span>para saber os números do time</span></div>
+      <div><strong>30 dias</strong><span>do kickoff ao go-live</span></div>
+    </div>
+    <ul class="segs">
+      <li>Arquitetura desenhada para inside sales em</li>
+      <li>Serviços B2B</li><li>Saúde e clínicas</li><li>Energia solar</li><li>Imobiliárias</li><li>Concessionárias</li>
+    </ul>
+  </div>
+</section>
+<section aria-labelledby="h-prob" data-sec="problema">
+  <div class="w">
+    <div class="sec-head">
+      <span class="eyebrow">O problema</span>
+      <h2 id="h-prob">Três frases que todo gestor de inside sales <em>já disse.</em></h2>
+    </div>
+    <div class="grid c3">
+      <article class="card pain">
+        <span class="chip">Forecast imprevisível</span>
+        <p class="q">“Só sei o resultado do mês quando o mês acaba.”</p>
+        <p>O CRM está desatualizado, a previsão é a soma do otimismo de cada vendedor e a meta vira aposta. Contratação e investimento são decididos no escuro.</p>
+      </article>
+      <article class="card pain">
+        <span class="chip">Marketing → vendas</span>
+        <p class="q">“O marketing manda lead e o comercial diz que é lead ruim.”</p>
+        <p>Não existe regra clara do que é lead qualificado, o repasse acontece no grupo de WhatsApp e o lead esfria esperando resposta. Ninguém sabe onde ele travou.</p>
+      </article>
+      <article class="card pain">
+        <span class="chip">Dados inconsistentes</span>
+        <p class="q">“Meu time vive no WhatsApp e o CRM fica vazio.”</p>
+        <p>Cobrar preenchimento virou parte do seu trabalho. O que chega é incompleto, duplicado ou atrasado, e cada relatório exige uma planilha nova.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="h-sol" data-sec="solucao">
+  <div class="w">
+    <div class="sec-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2 id="h-sol">Do WhatsApp do vendedor ao seu relatório, <em>em 30 dias.</em></h2>
+      <p class="lead">Não é mais um software para o time aprender. É a engenharia da sua operação comercial, feita por nós, em cima do que você já usa.</p>
+    </div>
+    <ol class="grid c3" style="list-style:none;padding:0;margin:0">
+      <li class="card step">
+        <div class="n"><b>01</b><span>Semana 1</span></div>
+        <h3>Raio-X da operação</h3>
+        <p>Mapeamos seu funil, auditamos o CRM atual e mostramos, com números, onde a receita está vazando. Sem trocar de ferramenta.</p>
+      </li>
+      <li class="card step">
+        <div class="n"><b>02</b><span>Semanas 2 e 3</span></div>
+        <h3>Engenharia sob medida</h3>
+        <p>Conectamos o WhatsApp do time ao CRM, definimos com marketing e vendas o que é lead qualificado e treinamos a IA com as objeções reais dos seus clientes.</p>
+      </li>
+      <li class="card step">
+        <div class="n"><b>03</b><span>Semana 4</span></div>
+        <h3>Go-live com o Sócio de IA</h3>
+        <p>O CRM passa a se atualizar sozinho a partir das conversas. Você recebe o relatório semanal e consulta qualquer número mandando um áudio.</p>
+      </li>
+    </ol>
+    <p class="note">A parte técnica é nossa. Do seu lado: um kickoff, acesso ao CRM e validações curtas ao longo do mês. O time continua vendendo normalmente.</p>
+  </div>
+</section>
+<section aria-labelledby="h-ben" data-sec="beneficios">
+  <div class="w">
+    <div class="sec-head">
+      <span class="eyebrow">O que muda</span>
+      <h2 id="h-ben">Menos tempo cobrando o time. <em>Mais receita por vendedor.</em></h2>
+    </div>
+    <div class="grid c3">
+      <article class="card ben">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11.5l2 2 4-4"/></svg></div>
+        <h3>Seu vendedor passa o dia vendendo</h3>
+        <p>Ele conversa no WhatsApp como sempre. Etapa, valor, próxima ação e histórico vão para o CRM sem digitação.</p>
+      </article>
+      <article class="card ben">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Uma previsão de receita em que você confia</h3>
+        <p>Com dados completos e em dia, o forecast deixa de ser palpite e passa a orientar contratação, compra e investimento.</p>
+      </article>
+      <article class="card ben">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Nenhum lead esfria na fila</h3>
+        <p>A IA responde e qualifica a qualquer hora, faz o follow-up e envia a proposta assim que a conversa pede.</p>
+      </article>
+      <article class="card ben">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Os números na hora, por áudio</h3>
+        <p>Pergunte “quantas reuniões o time marcou hoje?” e receba a resposta em segundos, sem abrir painel nem esperar planilha.</p>
+      </article>
+      <article class="card ben">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M8 14h5"/></svg></div>
+        <h3>Toda segunda, o que ajustar</h3>
+        <p>O relatório semanal mostra o funil, os gargalos e as decisões que mais mexem no resultado da semana.</p>
+      </article>
+      <article class="card ben">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></div>
+        <h3>Um time que melhora a cada reunião</h3>
+        <p>A IA avalia as reuniões dos vendedores e aponta onde cada um perde a venda. O treino deixa de ser genérico.</p>
+      </article>
+    </div>
+    <p class="note">Tudo em cima do CRM que você já tem: sem licença nova, sem migração forçada e por menos do que custa contratar um analista de RevOps.</p>
+  </div>
+</section>
+<section aria-labelledby="h-faq" data-sec="faq">
+  <div class="w narrow faq">
+    <div class="sec-head">
+      <span class="eyebrow">Dúvidas comuns</span>
+      <h2 id="h-faq">Antes de agendar, <em>você deve estar pensando…</em></h2>
+    </div>
+    <details data-faq="preco">
+      <summary>Quanto custa?</summary>
+      <p>Depende do tamanho do time e do escopo. Começamos pelo que se paga mais rápido — organizar o CRM e responder todos os leads — e só avançamos quando você vê resultado. O investimento mensal costuma ficar abaixo do salário de um analista de RevOps, sem encargos e sem curva de contratação. No diagnóstico você recebe escopo e valor fechados.</p>
+    </details>
+    <details data-faq="ja-temos-crm">
+      <summary>Já temos CRM. Por que precisaríamos de vocês?</summary>
+      <p>Você não precisa de outro CRM. O problema quase nunca é a ferramenta, é o dado que não entra nela. Ligamos o WhatsApp do time ao CRM que você já usa (como HubSpot, Pipedrive, RD Station ou Ploomes) e ajustamos o fluxo para que a informação chegue completa e no tempo certo.</p>
+    </details>
+    <details data-faq="ia-erro">
+      <summary>E se a IA responder algo errado para um cliente?</summary>
+      <p>A IA trabalha com regras e limites definidos com você no projeto (governança Human-in-the-Loop). Quando a conversa sai do roteiro ou o cliente pede, ela transfere para um vendedor, com todo o histórico, na hora.</p>
+    </details>
+    <details data-faq="lgpd">
+      <summary>Meus dados e os dos meus clientes ficam seguros?</summary>
+      <p>Sim. A operação roda em infraestrutura dedicada, com acesso restrito e tratamento conforme a LGPD. Os dados continuam sendo seus e ficam armazenados no seu CRM.</p>
+    </details>
+  </div>
+</section>
+<section class="final" id="agendar" aria-labelledby="h-final" data-sec="formulario">
+  <div class="w final-grid">
+    <div>
+      <span class="eyebrow">Diagnóstico de receita · gratuito</span>
+      <h2 id="h-final">Descubra em 30 minutos <em>onde sua operação perde venda.</em></h2>
+      <p class="lead">Uma conversa com um especialista Metrifik, olhando para o seu funil real.</p>
+      <ul class="checks">
+        <li>Raio-X do seu funil e do CRM que você usa hoje</li>
+        <li>Mapeamento dos gargalos entre marketing, atendimento e vendas</li>
+        <li>Demonstração do Sócio de IA com um exemplo do seu negócio</li>
+        <li>Plano de implantação com escopo e valor, sem compromisso</li>
+      </ul>
+      <div class="guarantee">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <p><b>Nosso compromisso:</b> se o diagnóstico mostrar que a Metrifik não resolve o seu cenário atual, dizemos na própria reunião. O raio-X fica com você.</p>
+      </div>
+    </div>
+    <div class="form">
+      <form id="lead-form" novalidate aria-labelledby="form-title">
+        <h3 id="form-title">Agende seu diagnóstico</h3>
+        <p class="sub">Leva menos de 1 minuto. Todos os campos são obrigatórios.</p>
+        <div class="f">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" required minlength="2" aria-describedby="e-nome">
+          <p class="err" id="e-nome" role="alert">Informe seu nome.</p>
+        </div>
+        <div class="row2">
+          <div class="f">
+            <label for="f-email">E-mail corporativo</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="nome@suaempresa.com.br" aria-describedby="e-email">
+            <p class="err" id="e-email" role="alert">Informe um e-mail válido.</p>
+          </div>
+          <div class="f">
+            <label for="f-whatsapp">WhatsApp</label>
+            <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(61) 99999-9999" maxlength="16" aria-describedby="e-whatsapp">
+            <p class="err" id="e-whatsapp" role="alert">Informe seu WhatsApp com DDD.</p>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="f">
+            <label for="f-empresa">Empresa</label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required minlength="2" aria-describedby="e-empresa">
+            <p class="err" id="e-empresa" role="alert">Informe o nome da empresa.</p>
+          </div>
+          <div class="f">
+            <label for="f-cargo">Cargo</label>
+            <input id="f-cargo" name="cargo" type="text" autocomplete="organization-title" required minlength="2" placeholder="Ex.: Diretor comercial" aria-describedby="e-cargo">
+            <p class="err" id="e-cargo" role="alert">Informe seu cargo.</p>
+          </div>
+        </div>
+        <div class="f">
+          <label for="f-time">Quantas pessoas vendem no seu time hoje?</label>
+          <select id="f-time" name="tamanho_time" required aria-describedby="e-time">
+            <option value="">Selecione</option>
+            <option value="1-2">1 a 2</option>
+            <option value="3-5">3 a 5</option>
+            <option value="6-15">6 a 15</option>
+            <option value="16-50">16 a 50</option>
+            <option value="50+">Mais de 50</option>
+          </select>
+          <p class="err" id="e-time" role="alert">Selecione uma opção.</p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="variante"><input type="hidden" name="pagina"><input type="hidden" name="referrer">
+        <label class="consent" for="f-lgpd">
+          <input id="f-lgpd" name="consentimento_lgpd" type="checkbox" required aria-describedby="e-lgpd">
+          <span>Autorizo a Metrifik a usar estes dados para entrar em contato e agendar a reunião, conforme a <a href="#privacidade">Política de Privacidade</a> (LGPD).</span>
+        </label>
+        <p class="err" id="e-lgpd" role="alert">Para continuar, marque a autorização.</p>
+        <button class="btn" type="submit" id="f-btn" data-cta="form"><span class="spin" aria-hidden="true"></span><span class="lbl-btn">Quero meu diagnóstico de receita</span></button>
+        <p class="micro" style="text-align:center">30 min, online e sem compromisso. Respondemos em até 1 dia útil.</p>
+        <div class="form-err" id="f-err" role="alert">Não conseguimos enviar agora. Tente de novo em instantes ou escreva para <a href="mailto:contato@metrifik.com.br">contato@metrifik.com.br</a>.</div>
+      </form>
+      <div class="success" id="f-ok" role="status" tabindex="-1" aria-live="polite">
+        <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Pedido recebido<span id="ok-nome"></span>.</h3>
+        <p id="ok-cal-txt">Escolha agora o melhor horário para o seu diagnóstico:</p>
+        <a class="btn" id="ok-cal" href="#" target="_blank" rel="noopener" data-cta="calendario">Escolher meu horário <span class="arr" aria-hidden="true">→</span></a>
+        <p id="ok-nocal" class="micro">Nosso time vai entrar em contato pelo WhatsApp e e-mail informados em até 1 dia útil para confirmar o horário.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="w">
+    <div class="top">
+      <a class="logo" href="#topo" aria-label="Metrifik — voltar ao início">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <polygon points="20,2 38,20 20,20" fill="#5BFFD2"/>
+          <polygon points="20,2 20,20 2,20" fill="#00E5AB"/>
+          <polygon points="2,20 20,20 20,38" fill="#00A87D"/>
+          <polygon points="20,20 38,20 20,38" fill="#046C52"/>
+        </svg>
+        <span class="brand-txt"><b>Metrifik</b><small>Engenharia de Operações</small></span>
+      </a>
+      <address>
+        <span>Contato: <a href="mailto:contato@metrifik.com.br">contato@metrifik.com.br</a></span>
+        <span>Brasília · Distrito Federal</span>
+      </address>
+    </div>
+    <details class="priv" id="privacidade">
+      <summary>Política de Privacidade (LGPD)</summary>
+      <div>
+        <h4>Quem trata seus dados</h4>
+        <p>Metrifik Engenharia de Operações (“Metrifik”), na condição de controladora.</p>
+        <h4>Quais dados e para quê</h4>
+        <p>Nome, e-mail corporativo, WhatsApp, empresa, cargo, tamanho do time comercial e dados de navegação (origem da visita e parâmetros de campanha). Usamos para entrar em contato, agendar e preparar o diagnóstico e medir o desempenho desta página.</p>
+        <h4>Base legal e compartilhamento</h4>
+        <p>Consentimento (art. 7º, I, LGPD) e legítimo interesse para métricas agregadas. Não vendemos seus dados. Eles podem ser processados por fornecedores de CRM, agenda e análise, apenas para essas finalidades.</p>
+        <h4>Por quanto tempo</h4>
+        <p>Pelo tempo necessário ao relacionamento comercial ou até você pedir a exclusão.</p>
+        <h4>Seus direitos</h4>
+        <p>Você pode pedir acesso, correção, portabilidade, exclusão ou revogar o consentimento a qualquer momento (art. 18, LGPD) pelo e-mail <a href="mailto:contato@metrifik.com.br">contato@metrifik.com.br</a>.</p>
+      </div>
+    </details>
+    <p class="copy">© 2026 Metrifik · Engenharia de Operações. Todos os direitos reservados.</p>
+  </div>
+</footer>
+<script>
+var CONFIG = {
+  webhookUrl: '',
+  whatsappDestino: '5561999673669',
+  calendarUrl: ''
+};
+window.dataLayer = window.dataLayer || [];
+function track(event, params){
+  try{ window.dataLayer.push(Object.assign({event:event, lp_variant:window.__lpVariant||'a'}, params||{})); }catch(e){}
+}
+(function(){
+  var q = new URLSearchParams(location.search);
+  var utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) utm[k]=q.get(k); });
+  track('lp_view', utm);
+  document.querySelectorAll('[data-cta]').forEach(function(el){
+    el.addEventListener('click', function(){ track('cta_click', {cta_location: el.getAttribute('data-cta')}); });
+  });
+  document.querySelectorAll('details[data-faq]').forEach(function(d){
+    d.addEventListener('toggle', function(){ if(d.open) track('faq_open', {faq_id: d.getAttribute('data-faq')}); });
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ track('section_view', {section: e.target.getAttribute('data-sec')}); io.unobserve(e.target); } });
+    }, {threshold:.4});
+    document.querySelectorAll('[data-sec]').forEach(function(s){ io.observe(s); });
+  }
+  var marks=[25,50,75,90], hit={};
+  window.addEventListener('scroll', function(){
+    var h=document.documentElement, p=(h.scrollTop+innerHeight)/h.scrollHeight*100;
+    marks.forEach(function(m){ if(p>=m && !hit[m]){ hit[m]=1; track('scroll_depth', {percent:m}); } });
+  }, {passive:true});
+  var form = document.getElementById('lead-form');
+  var btn = document.getElementById('f-btn');
+  var btnLbl = btn.querySelector('.lbl-btn');
+  var formErr = document.getElementById('f-err');
+  var FREE = /@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|bol|uol|terra|ig|r7|globo|protonmail|proton)\./i;
+  var started = false;
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ form.elements[k].value = q.get(k)||''; });
+  form.elements.variante.value = window.__lpVariant||'a';
+  form.elements.pagina.value = location.href;
+  form.elements.referrer.value = document.referrer||'';
+  var waInput = form.elements.whatsapp;
+  waInput.addEventListener('input', function(){
+    var d = waInput.value.replace(/\D/g, '').slice(0, 11);
+    if(d.length > 6) waInput.value = '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+    else if(d.length > 2) waInput.value = '(' + d.slice(0,2) + ') ' + d.slice(2);
+    else if(d.length > 0) waInput.value = '(' + d;
+  });
+  var rules = {
+    nome:    function(v){ return v.trim().length>=2 || 'Informe seu nome.'; },
+    email:   function(v){ v=v.trim();
+               if(!v) return 'Informe seu e-mail corporativo.';
+               if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Este e-mail parece incompleto. Ex.: nome@suaempresa.com.br';
+               if(FREE.test(v)) return 'Use seu e-mail da empresa, não um e-mail pessoal.';
+               return true; },
+    whatsapp:function(v){ var d=v.replace(/\D/g,''); return (d.length>=10 && d.length<=11) || 'Informe um WhatsApp válido com DDD.'; },
+    empresa: function(v){ return v.trim().length>=2 || 'Informe o nome da empresa.'; },
+    cargo:   function(v){ return v.trim().length>=2 || 'Informe seu cargo.'; },
+    tamanho_time:function(v){ return !!v || 'Selecione quantas pessoas vendem no seu time.'; }
+  };
+  var errIds = {nome:'e-nome',email:'e-email',whatsapp:'e-whatsapp',empresa:'e-empresa',cargo:'e-cargo',tamanho_time:'e-time'};
+  function validate(name, report){
+    var el = form.elements[name], res = rules[name](el.value), ok = res===true, err = document.getElementById(errIds[name]);
+    el.setAttribute('aria-invalid', ok?'false':'true');
+    if(!ok){ err.textContent = res; err.classList.add('on'); if(report) track('form_field_error', {field:name}); }
+    else { err.classList.remove('on'); }
+    return ok;
+  }
+  function validateConsent(){
+    var c = form.elements.consentimento_lgpd, e = document.getElementById('e-lgpd');
+    c.setAttribute('aria-invalid', c.checked?'false':'true');
+    e.classList.toggle('on', !c.checked);
+    return c.checked;
+  }
+  form.addEventListener('focusin', function(){ if(!started){ started=true; track('form_start'); } });
+  Object.keys(rules).forEach(function(n){
+    var el = form.elements[n];
+    el.addEventListener('blur', function(){ if(el.value) validate(n, true); });
+    el.addEventListener('input', function(){ if(el.getAttribute('aria-invalid')==='true') validate(n); });
+    el.addEventListener('change', function(){ if(el.tagName==='SELECT') validate(n); });
+  });
+  form.elements.consentimento_lgpd.addEventListener('change', validateConsent);
+  function setLoading(on){
+    btn.disabled = on; btn.classList.toggle('loading', on);
+    btnLbl.textContent = on ? 'Enviando…' : 'Quero meu diagnóstico de receita';
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    formErr.classList.remove('on');
+    var first = null, allOk = true;
+    Object.keys(rules).forEach(function(n){ if(!validate(n, true)){ allOk=false; first = first || form.elements[n]; } });
+    if(!validateConsent()){ allOk=false; first = first || form.elements.consentimento_lgpd; }
+    track('form_submit', {valid: allOk});
+    if(!allOk){ first.focus(); return; }
+    if(form.elements.website.value){ return; }
+    var data = {}; new FormData(form).forEach(function(v,k){ if(k!=='website') data[k]=v; });
+    var digits = data.whatsapp.replace(/\D/g, '');
+    data.whatsapp_e164 = digits.startsWith('55') ? digits : '55' + digits;
+    data.consentimento_lgpd = true;
+    data.enviado_em = new Date().toISOString();
+    setLoading(true);
+    var send;
+    if(CONFIG.webhookUrl){
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var to = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+      send = fetch(CONFIG.webhookUrl, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data), signal: ctrl?ctrl.signal:undefined})
+        .then(function(r){ clearTimeout(to); if(!r.ok) throw new Error('http_'+r.status); });
+    } else {
+      var msg = 'Olá! Gostaria de agendar um diagnóstico de receita pela Metrifik.\n\n'
+              + '*Nome:* ' + data.nome + '\n'
+              + '*Empresa:* ' + data.empresa + '\n'
+              + '*Cargo:* ' + data.cargo + '\n'
+              + '*Time comercial:* ' + data.tamanho_time + ' pessoas\n'
+              + '*E-mail:* ' + data.email + '\n'
+              + '*WhatsApp:* ' + data.whatsapp;
+      var dest = CONFIG.whatsappDestino.replace(/\D/g, '');
+      window.open('https://wa.me/' + dest + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      send = Promise.resolve();
+    }
+    send.then(function(){
+      track('generate_lead', {team_size: data.tamanho_time, utm_source: data.utm_source||'(direto)'});
+      form.style.display = 'none';
+      var ok = document.getElementById('f-ok');
+      document.getElementById('ok-nome').textContent = ', ' + data.nome.trim().split(' ')[0];
+      if(CONFIG.calendarUrl){
+        var cal = document.getElementById('ok-cal'), u = new URL(CONFIG.calendarUrl);
+        u.searchParams.set('name', data.nome); u.searchParams.set('email', data.email);
+        cal.href = u.toString(); document.getElementById('ok-nocal').style.display='none';
+      } else {
+        document.getElementById('ok-cal').style.display='none'; document.getElementById('ok-cal-txt').style.display='none';
+      }
+      ok.classList.add('on'); ok.focus();
+    }).catch(function(err){
+      track('form_submit_error', {reason: String(err && err.message || err)});
+      setLoading(false);
+      formErr.classList.add('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
