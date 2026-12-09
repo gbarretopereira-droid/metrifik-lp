@@ -528,7 +528,7 @@ function track(event, params){
   var btn = document.getElementById('f-btn');
   var btnLbl = btn.querySelector('.lbl-btn');
   var formErr = document.getElementById('f-err');
-  var FREE = /@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|bol|uol|terra|ig|r7|globo|protonmail|proton)\./i;
+ 
   var started = false;
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ form.elements[k].value = q.get(k)||''; });
   form.elements.variante.value = window.__lpVariant||'a';
@@ -546,7 +546,7 @@ function track(event, params){
     email:   function(v){ v=v.trim();
                if(!v) return 'Informe seu e-mail corporativo.';
                if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Este e-mail parece incompleto. Ex.: nome@suaempresa.com.br';
-               if(FREE.test(v)) return 'Use seu e-mail da empresa, não um e-mail pessoal.';
+              
                return true; },
     whatsapp:function(v){ var d=v.replace(/\D/g,''); return (d.length>=10 && d.length<=11) || 'Informe um WhatsApp válido com DDD.'; },
     empresa: function(v){ return v.trim().length>=2 || 'Informe o nome da empresa.'; },
